@@ -1,0 +1,441 @@
+/* Resume page styles */
+
+.page {
+  padding: 2.5rem 1rem 4rem;
+  background:
+    radial-gradient(1100px 480px at 12% -10%, rgba(46, 133, 85, 0.09), transparent 60%),
+    radial-gradient(900px 420px at 92% 0%, rgba(22, 50, 79, 0.09), transparent 60%);
+}
+
+[data-theme='dark'] .page {
+  background:
+    radial-gradient(1100px 480px at 12% -10%, rgba(46, 133, 85, 0.16), transparent 60%),
+    radial-gradient(900px 420px at 92% 0%, rgba(37, 194, 160, 0.12), transparent 60%);
+}
+
+.toolbar {
+  max-width: 1000px;
+  margin: 0 auto 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.exportBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(46, 133, 85, 0.4);
+  background: rgba(46, 133, 85, 0.08);
+  color: #2e8555;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.exportBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+[data-theme='dark'] .exportBtn {
+  color: #4fddbf;
+  border-color: rgba(37, 194, 160, 0.4);
+  background: rgba(37, 194, 160, 0.08);
+}
+
+.exportBtn:hover:not(:disabled) {
+  background: #2e8555;
+  color: #fff;
+}
+
+[data-theme='dark'] .exportBtn:hover:not(:disabled) {
+  background: #25c2a0;
+  color: #fff;
+}
+
+/* ---------- Resume card (always light, like a document) ---------- */
+
+.resume {
+  --resume-accent: #2e8555;
+  --resume-text: #242b33;
+  --resume-text-secondary: #4a545f;
+  --resume-muted: #8a94a0;
+  --resume-border: #e6ebee;
+
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  color: var(--resume-text);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+/* Applied while generating the PDF: fixed A4-proportional width and tighter spacing */
+.exportMode {
+  max-width: 794px;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 12.6px;
+  line-height: 1.33;
+}
+
+.exportMode .header {
+  padding: 1.2rem 1.9rem;
+}
+
+.exportMode .name {
+  font-size: 1.8rem;
+}
+
+.exportMode .title {
+  font-size: 0.95rem;
+}
+
+.exportMode .contact {
+  margin-top: 0.4rem;
+}
+
+.exportMode .main {
+  padding: 1.1rem 1.8rem 1.3rem;
+}
+
+.exportMode .section {
+  margin-bottom: 0.95rem;
+}
+
+.exportMode .sectionTitle {
+  margin-bottom: 0.55rem;
+}
+
+.exportMode .timelineItem {
+  padding-bottom: 0.65rem;
+}
+
+.exportMode .bullets li {
+  margin-bottom: 0.22rem;
+  line-height: 1.5;
+}
+
+.exportMode .meta {
+  margin: 0.12rem 0 0.22rem;
+  line-height: 1.45;
+}
+
+.exportMode .projectName {
+  margin-bottom: 0.3rem;
+}
+
+.exportMode .projectItem {
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+
+.exportMode .skillRow {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  background: linear-gradient(120deg, #142c45 0%, #1c4a66 55%, #2e8555 100%);
+  color: #fff;
+  padding: 2.1rem 2.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  right: -90px;
+  top: -110px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 42px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.headerText {
+  position: relative;
+  z-index: 1;
+}
+
+.name {
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin: 0 0 0.2rem;
+  line-height: 1.2;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+}
+
+.contactItem {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  margin-right: 1.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.contactItem svg {
+  opacity: 0.85;
+  flex-shrink: 0;
+  margin-right: 0.42rem;
+}
+
+a.contactItem:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Main column ---------- */
+
+.main {
+  padding: 1.9rem 2.5rem 2.1rem;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  margin-bottom: 1.7rem;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--resume-accent);
+  margin: 0 0 1rem;
+}
+
+.sectionTitle::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 2.5px;
+  background: var(--resume-accent);
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Timeline (experience) ---------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timelineItem {
+  position: relative;
+  padding: 0 0 1.35rem 1.35rem;
+  border-left: 2px solid #dfe7e2;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0.2rem;
+  border-left-color: transparent;
+}
+
+.timelineDot {
+  position: absolute;
+  left: -7px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--resume-accent);
+  box-shadow: 0 0 0 4px rgba(46, 133, 85, 0.16);
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--resume-text);
+}
+
+.itemSub {
+  color: var(--resume-accent);
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--resume-muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 0.12rem 0 0.25rem;
+}
+
+.meta > * {
+  margin-right: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.metaDot {
+  color: #c3ccd4;
+}
+
+/* ---------- Bullets ---------- */
+
+.bullets {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.bullets li {
+  margin-bottom: 0.38rem;
+  color: var(--resume-text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.bullets li::marker {
+  color: var(--resume-accent);
+}
+
+.bullets li:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Projects ---------- */
+
+.projectItem {
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px dashed var(--resume-border);
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Give later project blocks breathing room at the top (also the first
+   block on a new PDF page) */
+.projectItem:not(:first-child) {
+  padding-top: 0.8rem;
+}
+
+.projectItem:last-child {
+  padding-top: 2rem;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.projectName {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--resume-text);
+  display: flex;
+  align-items: center;
+}
+
+.projectName::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16324f;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+}
+
+/* ---------- Skills (one row per group) ---------- */
+
+.skillRow {
+  margin-bottom: 0.55rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.skillRow:last-child {
+  margin-bottom: 0;
+}
+
+.skillLabel {
+  font-weight: 700;
+  color: var(--resume-text);
+}
+
+.skillText {
+  color: var(--resume-text-secondary);
+}
+
+/* ---------- Education (one line per entry) ---------- */
+
+.eduLine {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 0.3rem;
+}
+
+.eduLine:last-child {
+  margin-bottom: 0;
+}
+
+.eduDegree {
+  font-weight: 700;
+  color: var(--resume-text);
+  margin-right: 0.6rem;
+}
+
+.eduMeta {
+  color: var(--resume-muted);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 700px) {
+  .header {
+    padding: 1.8rem 1.6rem;
+  }
+
+  .main {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .name {
+    font-size: 1.7rem;
+  }
+
+  .toolbar {
+    justify-content: center;
+  }
+}
